@@ -17,7 +17,7 @@ export const MARKETS = {
     domain: 'grupoweloty.pl',
     language: 'Polish',
     phoneHint: 'Polish numbers in +48 form',
-    contact: { email: 'info@grupoweloty.pl', phone: '+421 2 5464 9494', whatsapp: '+48 452 664 056' },
+    contact: { email: 'info@grupoweloty.pl', phone: '+48 22 295 36 56', whatsapp: '+48 452 664 056' },
   },
   at: {
     domain: 'gruppenfluege.at',
