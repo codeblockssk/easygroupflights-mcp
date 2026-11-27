@@ -1,4 +1,5 @@
 import type { CallContext, Env } from './types.ts'
+import { llmsTxt, robotsTxt, sitemapXml } from './lib/crawl.ts'
 import { homepage } from './lib/homepage.ts'
 import { handleRpc, SERVER_INFO, SUPPORTED_PROTOCOLS } from './lib/protocol.ts'
 import { toolsFor } from './tools/index.ts'
@@ -106,6 +107,20 @@ export default {
     if (url.pathname === '/') {
       return new Response(homepage(env, url.origin), {
         headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+      })
+    }
+
+    // What crawlers and answer engines fetch first. Plain text and XML, cached
+    // like the root, since they change only with a deploy.
+    const crawl: Record<string, [string, () => string]> = {
+      '/robots.txt': ['text/plain; charset=utf-8', () => robotsTxt(url.origin)],
+      '/sitemap.xml': ['application/xml; charset=utf-8', () => sitemapXml(url.origin)],
+      '/llms.txt': ['text/plain; charset=utf-8', () => llmsTxt(env, url.origin)],
+    }
+    if (crawl[url.pathname] && (request.method === 'GET' || request.method === 'HEAD')) {
+      const [type, body] = crawl[url.pathname]
+      return new Response(request.method === 'HEAD' ? null : body(), {
+        headers: { 'Content-Type': type, 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' },
       })
     }
 
