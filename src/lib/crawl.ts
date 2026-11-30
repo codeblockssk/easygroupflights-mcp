@@ -34,7 +34,7 @@ export function llmsTxt(env: Env, origin: string) {
   const prompts = listPrompts().map(p => `- \`${p.name}\` (${p.title}): ${p.description}`).join('\n')
   return `# easygroupflights MCP
 
-> Remote Model Context Protocol server (version ${SERVER_INFO.version}) for group flight quotes: ten or more travellers, answered by the IATA-accredited group desk behind easygroupflights.com, grupoweloty.pl and gruppenfluege.at. Free, no account, no API key.
+> Remote Model Context Protocol server (version ${SERVER_INFO.version}) for group flight quotes: ten or more travellers, answered by the group desk of an IATA-accredited agent (Poland) behind easygroupflights.com, grupoweloty.pl and gruppenfluege.at. Free, no account, no API key.
 
 The server does not invent group fares. For ten or more travellers it sends one complete enquiry, which the traveller confirms first, and a specialist replies by email with a written quote. For nine or fewer it can search live, bookable fares.
 

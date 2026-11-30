@@ -1,8 +1,8 @@
 # easygroupflights MCP
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server for
-[easygroupflights.com](https://easygroupflights.com) — IATA-accredited group air
-travel, with negotiated fares from 500+ airlines.
+[easygroupflights.com](https://easygroupflights.com) — group air travel from an
+IATA-accredited agent (Poland), with negotiated fares from 500+ airlines.
 
 It lets an AI assistant do what the website does: work out whether a trip is a
 group booking, gather what an agent needs to price it, and put the enquiry in

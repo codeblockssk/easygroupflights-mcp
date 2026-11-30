@@ -64,7 +64,7 @@ export const getServiceInfo: Tool = {
       `easygroupflights — group air travel, ${domain} (${language})`,
       '',
       'WHAT IT IS',
-      `  An IATA-accredited travel agency that books flights for parties of ${minimum} or more.`,
+      `  The group desk of an IATA-accredited agent (Poland). It books flights for parties of ${minimum} or more.`,
       '  Group fares are negotiated directly with airlines and are not sold through public booking',
       '  engines, which is why a group cannot simply be booked online seat by seat.',
       '',

@@ -107,7 +107,7 @@ export function homepage(env: Env, origin: string) {
   <p class="sub">The guide pages for all three markets, in English, Polish and German, and the published EGF Data Desk studies, each served as markdown under its public URL, so a figure an agent cites links back to its source.</p>
 
   <footer>
-    A service of <a href="${env.SITE_URL}">easygroupflights.com</a>, grupoweloty.pl and gruppenfluege.at — IATA-accredited group air travel.
+    A service of <a href="${env.SITE_URL}">easygroupflights.com</a>, grupoweloty.pl and gruppenfluege.at — group air travel from an IATA-accredited agent (Poland).
     Open source under the MIT licence: <a href="https://github.com/codeblockssk/easygroupflights-mcp">github.com/codeblockssk/easygroupflights-mcp</a>.
     Listed in the official MCP registry as <code>com.easygroupflights/easygroupflights</code>.
     <a href="${env.SITE_URL}/mcp-privacy/">Privacy notice</a>.
