@@ -192,8 +192,9 @@ curl -s localhost:8787/mcp -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-`GET /` serves a human-readable page, `/health` a status probe, and
-`/.well-known/mcp.json` a manifest for directories.
+`GET /` serves a human-readable page, `/health` a status probe,
+`/.well-known/mcp/server-card.json` the MCP server card that directory scanners
+read, and `/.well-known/mcp.json` the older manifest for directories.
 
 ## Markets
 

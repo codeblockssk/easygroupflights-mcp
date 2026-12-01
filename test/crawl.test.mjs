@@ -46,6 +46,14 @@ test('llms.txt opens with a title and summary, and gives the endpoint', async ()
   assert.ok(!/%/.test(body), 'llms.txt quotes a percentage')
 })
 
+test('llms.txt points at the server card first and keeps the older manifest', async () => {
+  const body = await (await get('/llms.txt')).text()
+  const card = body.indexOf(`- Server card: ${ORIGIN}/.well-known/mcp/server-card.json\n`)
+  const manifest = body.indexOf(`${ORIGIN}/.well-known/mcp.json\n`)
+  assert.ok(card > -1, 'no server card line')
+  assert.ok(manifest > card, 'the older manifest is not the line after')
+})
+
 test('HEAD answers without a body; other paths still 404', async () => {
   const head = await get('/llms.txt', env, 'HEAD')
   assert.equal(head.status, 200)

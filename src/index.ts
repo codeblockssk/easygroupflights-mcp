@@ -1,7 +1,8 @@
 import type { CallContext, Env } from './types.ts'
 import { llmsTxt, robotsTxt, sitemapXml } from './lib/crawl.ts'
 import { homepage } from './lib/homepage.ts'
-import { handleRpc, SERVER_INFO, SUPPORTED_PROTOCOLS } from './lib/protocol.ts'
+import { handleRpc } from './lib/protocol.ts'
+import { DESCRIPTION, SERVER_INFO, serverCard, SUPPORTED_PROTOCOLS } from './lib/server-card.ts'
 import { toolsFor } from './tools/index.ts'
 
 const CORS = {
@@ -83,13 +84,21 @@ export default {
     if (url.pathname === '/.well-known/mcp.json') {
       return json({
         ...SERVER_INFO,
-        description: 'Group flight quotes for parties of 10 or more, from easygroupflights.com.',
+        description: DESCRIPTION,
         homepage: env.SITE_URL,
         endpoint: `${url.origin}/mcp`,
         transport: 'streamable-http',
         protocolVersions: SUPPORTED_PROTOCOLS,
         tools: toolsFor(env).map(t => ({ name: t.name, title: t.title })),
       })
+    }
+
+    // The card directory scanners look for. Built from the same tool list as
+    // tools/list, so it names only what the server advertises right now.
+    if (url.pathname === '/.well-known/mcp/server-card.json' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const card = json(request.method === 'HEAD' ? null : serverCard(toolsFor(env), { origin: url.origin, homepage: env.SITE_URL }))
+      card.headers.set('Cache-Control', 'public, max-age=300')
+      return card
     }
 
     // Reports which back ends are wired up. Group quoting fails closed when the

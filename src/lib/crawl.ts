@@ -1,14 +1,14 @@
 import type { Env } from '../types.ts'
 import { listPrompts } from '../prompts.ts'
 import { toolsFor } from '../tools/index.ts'
-import { SERVER_INFO } from './protocol.ts'
+import { SERVER_INFO } from './server-card.ts'
 
 /**
  * The files a crawler or an answer engine asks for before it reads a site.
  * The root is the only page a person reads here; /mcp answers POST only and
  * /health is for us, so neither belongs in an index. llms.txt lists the tools
- * the server actually advertises, from the same list as tools/list and
- * /.well-known/mcp.json, so the three can never disagree.
+ * the server actually advertises, from the same list as tools/list, the
+ * server card and /.well-known/mcp.json, so they can never disagree.
  */
 export function robotsTxt(origin: string) {
   return `User-agent: *
@@ -43,7 +43,8 @@ The server does not invent group fares. For ten or more travellers it sends one 
 - Endpoint: ${endpoint} (streamable HTTP, stateless)
 - Claude Code: \`claude mcp add --transport http easygroupflights ${endpoint}\`
 - Claude Desktop or claude.ai: Settings → Connectors → Add custom connector, then paste the endpoint.
-- Server card: ${origin}/.well-known/mcp.json
+- Server card: ${origin}/.well-known/mcp/server-card.json
+- Server manifest (earlier format): ${origin}/.well-known/mcp.json
 - MCP registry name: com.easygroupflights/easygroupflights
 
 ## Tools

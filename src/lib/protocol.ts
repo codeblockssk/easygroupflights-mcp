@@ -9,6 +9,7 @@ import { getPrompt, listPrompts } from '../prompts.ts'
 import { listResources, readResource } from '../resources.ts'
 import { ToolError } from '../types.ts'
 import { runOnce } from './idempotency.ts'
+import { CAPABILITIES, SERVER_INFO, SUPPORTED_PROTOCOLS } from './server-card.ts'
 
 /**
  * Before 2.0 the inputs were camelCase (departureDate, fareId). A client that
@@ -24,12 +25,6 @@ export function snakeKeys(args: Record<string, unknown>) {
   }
   return out
 }
-
-const SERVER_INFO = { name: 'easygroupflights', version: '2.1.0' }
-
-// Newest first. We answer in the client's version when we speak it, which is
-// what the spec asks for, and fall back to our newest when we do not.
-const SUPPORTED_PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05']
 
 interface Request { jsonrpc: '2.0', id?: string | number | null, method: string, params?: any }
 
@@ -77,7 +72,7 @@ async function handleMessage(message: Request, tools: Tool[], env: Env, context:
       const asked = params?.protocolVersion
       return result(id, {
         protocolVersion: SUPPORTED_PROTOCOLS.includes(asked) ? asked : SUPPORTED_PROTOCOLS[0],
-        capabilities: { tools: { listChanged: false }, resources: { listChanged: false }, prompts: { listChanged: false } },
+        capabilities: CAPABILITIES,
         serverInfo: SERVER_INFO,
         instructions: instructionsFor(tools),
       })
@@ -180,4 +175,4 @@ export async function handleRpc(body: unknown, tools: Tool[], env: Env, context:
   return { status: 200, payload: batch ? replies : replies[0] }
 }
 
-export { ERROR, SERVER_INFO, SUPPORTED_PROTOCOLS }
+export { ERROR }
