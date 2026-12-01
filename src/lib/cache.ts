@@ -10,8 +10,19 @@
 // The Cache API keys on a URL, and only one on our own zone is kept.
 const BASE = 'https://mcp.easygroupflights.com/__cache/'
 
-function store(): Cache | null {
-  return typeof caches === 'undefined' ? null : (caches as unknown as { default: Cache }).default
+/**
+ * The two calls used here, typed locally rather than as the Workers `Cache`.
+ * The market sites' build imports the tool list to publish the server card, and
+ * it typechecks against Node's globals, where neither `Cache` nor `caches`
+ * exists.
+ */
+interface EdgeCache {
+  put: (key: string, response: Response) => Promise<void>
+  match: (key: string) => Promise<Response | undefined>
+}
+
+function store(): EdgeCache | null {
+  return (globalThis as unknown as { caches?: { default: EdgeCache } }).caches?.default ?? null
 }
 
 export async function remember(key: string, value: unknown, seconds: number) {
