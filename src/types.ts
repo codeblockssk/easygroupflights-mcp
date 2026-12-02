@@ -10,7 +10,7 @@ export interface Env {
   GROUP_MIN_PASSENGERS: string
   /**
    * Ghost Content API keys for the English and Polish blogs, used to serve the
-   * published studies as resources. Read-only and public by design — Ghost
+   * published studies as resources and to search the posts. Read-only and public by design — Ghost
    * prints them into every blog page for its search widget.
    */
   GHOST_CONTENT_KEY_EN?: string

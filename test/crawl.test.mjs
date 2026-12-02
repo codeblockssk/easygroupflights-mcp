@@ -33,6 +33,7 @@ test('llms.txt names exactly the tools the server advertises', async () => {
     const body = await (await get('/llms.txt', e)).text()
     const listed = [...body.matchAll(/^- `(egf_[a-z_]+)`/gm)].map(m => m[1])
     assert.deepEqual(listed, toolsFor(e).map(t => t.name))
+    assert.ok(listed.includes('egf_search_guides'), 'the guide search is missing')
   }
 })
 

@@ -55,7 +55,11 @@ function instructionsFor(tools: Tool[]) {
     ? `${base} For 1 to 9 travellers, egf_search_flights returns live public fares and egf_get_offer `
     + 'returns one fare\'s booking link.'
     : `${base} Fares for 1 to 9 travellers are not available on this server; they are bookable at https://easygroupflights.com.`
-  return `${small} The operator's guides and published studies are available as resources, each with `
+  const search = tools.some(t => t.name === 'egf_search_guides')
+    ? ' For questions about group fares, deposits, names, timing or airline group rules, egf_search_guides '
+    + 'returns the matching guides, studies and articles with their public URLs to cite.'
+    : ''
+  return `${small}${search} The operator's guides and published studies are available as resources, each with `
     + 'its public URL as the source. Prompts cover five trip types: school-trip, wedding-guests, sports-team, '
     + 'company-offsite and pilgrimage.'
 }

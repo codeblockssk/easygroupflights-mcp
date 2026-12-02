@@ -25,6 +25,7 @@ occupy a seat and don't count.
 | Tool | What it does |
 | --- | --- |
 | `egf_get_service_info` | How group booking works, what the threshold is, what a quote costs and how long it takes. Submits nothing. |
+| `egf_search_guides` | Searches one market's guides, studies and blog articles; returns the best matches with public URLs, dates, excerpts and, for studies, a citation line. Sends nothing. |
 | `egf_prepare_group_quote` | 10+ travellers. Checks the brief and returns exactly what would be sent, with a confirmation token. Sends nothing. |
 | `egf_request_group_quote` | Sends a prepared brief to a group specialist. Takes only the token. Returns a confirmation, not a price. |
 | `egf_search_flights` | 9 or fewer. Live fares with carriers and stops, each with an `offer_id`. |
@@ -61,6 +62,19 @@ Callers presenting `GATEWAY_TOKEN` as a bearer token are the Tripdesk gateway:
   `utm_source=mcp`.
 
 Every tool call answers within 28 seconds.
+
+### Search
+
+`egf_search_guides` takes a `query` (2–200 characters), a `market` (`en`, `pl`,
+`at`; default `en`) and a `limit` (1–10, default 5). It searches the market's
+guides (its `/mcp-resources.json`, dated from its `sitemap.xml`) and every
+published post of its blog (Ghost Content API, paged); Austria searches its
+German guides and the English blog. Each source is cached for an hour at the
+edge, and one that fails just drops out of the results. Scoring counts the query
+words, lowercased, without diacritics and lightly stemmed, found in each page's
+title (5), headings (3) and excerpt (2), with a small bonus for the whole query
+in the title and for guides and studies. Every URL returned is https on the
+market's own site, or for Austria on the English blog.
 
 `egf_search_flights` pages with `limit` (default 10, at most 20) and `cursor`.
 Each fare carries one opaque `offer_id`, valid for 30 minutes. It is all
@@ -115,8 +129,10 @@ its public URL — so a cited resource is already a link a reader can follow.
 
 - **Guides**: every content page of the three market sites (16 each, in English,
   Polish and German), read from the `/mcp-resources.json` each site publishes.
-- **Studies**: the published EGF Data Desk studies, in English and Polish, read
-  from each blog's Ghost Content API. Tables stay tables.
+- **Studies**: every published post carrying the blog's study tag — `data-desk`
+  on the English blog, `dane-i-badania` on the Polish one — read from each
+  blog's Ghost Content API. Publishing a post with the tag is all it takes to
+  list it; there is no slug list to update. Tables stay tables.
 
 Both are fetched on demand and cached for an hour, so new content reaches agents
 without redeploying the server.

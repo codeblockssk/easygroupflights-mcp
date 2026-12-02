@@ -6,7 +6,7 @@
 // two copies cannot drift apart.
 import type { Tool } from '../types.ts'
 
-export const SERVER_INFO = { name: 'easygroupflights', version: '2.1.0' }
+export const SERVER_INFO = { name: 'easygroupflights', version: '2.2.0' }
 
 /** The one-liner that /.well-known/mcp.json and the server card both give. */
 export const DESCRIPTION = 'Group flight quotes for parties of 10 or more, from easygroupflights.com.'

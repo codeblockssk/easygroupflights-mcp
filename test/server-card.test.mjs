@@ -51,6 +51,13 @@ test('tools are the advertised tools, in tools/list order, with and without the 
   assert.ok((await card(withFares)).tools.length > (await card(env)).tools.length)
 })
 
+test('the guide search is on the card with or without the fare service, right after service info', async () => {
+  for (const e of [env, withFares]) {
+    const names = (await card(e)).tools.map(t => t.name)
+    assert.equal(names[names.indexOf('egf_get_service_info') + 1], 'egf_search_guides')
+  }
+})
+
 test('transport is streamable HTTP at /mcp, with no credentials required', async () => {
   const { transport, authentication, homepage, documentation } = await card()
   assert.deepEqual(transport, { type: 'streamable-http', url: `${ORIGIN}/mcp` })
@@ -70,13 +77,14 @@ test('the card module stays pure, so the website build can import it', () => {
 test('/.well-known/mcp.json is unchanged', async () => {
   const titles = {
     egf_get_service_info: 'About easygroupflights',
+    egf_search_guides: 'Search easygroupflights guides and studies',
     egf_prepare_group_quote: 'Prepare a group flight quote request',
     egf_request_group_quote: 'Send a group flight quote request',
     egf_search_flights: 'Search flights for a small party',
     egf_get_offer: 'Get one flight offer',
   }
   for (const [e, names] of [
-    [env, ['egf_get_service_info', 'egf_prepare_group_quote', 'egf_request_group_quote']],
+    [env, ['egf_get_service_info', 'egf_search_guides', 'egf_prepare_group_quote', 'egf_request_group_quote']],
     [withFares, Object.keys(titles)],
   ]) {
     const res = await get('/.well-known/mcp.json', e)
@@ -85,7 +93,7 @@ test('/.well-known/mcp.json is unchanged', async () => {
     assert.equal(res.headers.get('Cache-Control'), null)
     assert.equal(await res.text(), JSON.stringify({
       name: 'easygroupflights',
-      version: '2.1.0',
+      version: '2.2.0',
       description: 'Group flight quotes for parties of 10 or more, from easygroupflights.com.',
       homepage: 'https://easygroupflights.com',
       endpoint: `${ORIGIN}/mcp`,

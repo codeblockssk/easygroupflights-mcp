@@ -13,6 +13,7 @@ const WHEN: Record<string, string> = {
   egf_search_flights: 'Nine or fewer. Live, bookable fares with prices, carriers and stops.',
   egf_get_offer: 'One of those fares: the price, the flights and a booking link.',
   egf_get_service_info: 'How group fares work, the thresholds, and how to reach a person.',
+  egf_search_guides: 'Questions on deposits, names, timing or airline rules: the guide or study to cite.',
 }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
